@@ -1,0 +1,941 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Glow Beauty</title>
+
+<link rel="shortcut icon"
+href="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&auto=format&fit=crop&q=60"/>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#95a37d;
+color:white;
+overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 8%;
+background:white;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+border-bottom:1px solid #d6c2b2;
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+color:#b87444;
+}
+
+nav a{
+text-decoration:none;
+margin:0 18px;
+color:#222;
+font-weight:600;
+transition:0.3s;
+position:relative;
+}
+
+nav a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-5px;
+width:0%;
+height:2px;
+background:#b87444;
+transition:0.4s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+nav a:hover{
+color:#b87444;
+}
+
+/* HERO SECTION */
+
+.hero{
+height:90vh;
+background:
+linear-gradient(rgba(0,0,0,0.4),
+rgba(0,0,0,0.4)),
+url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+padding-left:8%;
+}
+
+.hero-content{
+max-width:600px;
+animation:fadeUp 1.5s ease;
+}
+
+.hero small{
+letter-spacing:2px;
+font-size:14px;
+}
+
+.hero h1{
+font-size:85px;
+font-weight:800;
+line-height:1;
+margin:20px 0;
+}
+
+.hero p{
+font-size:18px;
+line-height:1.8;
+margin-bottom:30px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+}
+
+.hero-buttons button{
+padding:14px 35px;
+border:none;
+font-weight:bold;
+transition:0.4s;
+border-radius:10px;
+}
+
+.btn-main{
+background:#b87444;
+color:white;
+}
+
+.btn-main:hover{
+background:white;
+color:#b87444;
+transform:translateY(-5px);
+}
+
+.btn-light{
+background:white;
+color:#b87444;
+}
+
+.btn-light:hover{
+background:#b87444;
+color:white;
+transform:translateY(-5px);
+}
+
+/* SECTION TITLE */
+
+.section-title{
+text-align:center;
+padding-top:80px;
+font-size:60px;
+font-weight:800;
+line-height:1.2;
+}
+
+/* CARDS */
+
+.makeup-cards{
+display:flex;
+justify-content:center;
+gap:35px;
+flex-wrap:wrap;
+padding:60px 8%;
+}
+
+.makeup-card{
+width:300px;
+border-radius:30px;
+overflow:hidden;
+transition:0.5s;
+position:relative;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.makeup-card img{
+width:100%;
+height:400px;
+object-fit:cover;
+transition:0.5s;
+}
+
+.makeup-card:hover img{
+transform:scale(1.1);
+}
+
+.overlay{
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+padding:25px;
+background:linear-gradient(transparent,rgba(0,0,0,0.8));
+}
+
+.overlay h3{
+font-size:28px;
+font-weight:bold;
+}
+
+.overlay p{
+font-size:15px;
+}
+
+.stars{
+color:#ffd700;
+margin-top:10px;
+}
+
+/* TABLE */
+
+table{
+width:80%;
+margin:auto;
+border-collapse:collapse;
+overflow:hidden;
+border-radius:20px;
+background:white;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+th{
+background:#5c4033;
+color:white;
+}
+
+th,td{
+padding:18px;
+text-align:center;
+}
+
+tr:nth-child(even){
+background:#f4efe7;
+}
+
+td{
+color:black;
+}
+
+/* FEATURES */
+
+.features{
+background:white;
+padding:50px 8%;
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.feature-box{
+background:#f4efe7;
+padding:35px;
+border-radius:25px;
+text-align:center;
+width:250px;
+transition:0.4s;
+color:#b87444;
+}
+
+.feature-box:hover{
+transform:translateY(-10px);
+background:#b87444;
+color:white;
+}
+
+.feature-box i{
+font-size:40px;
+margin-bottom:20px;
+}
+
+/* EXPERIENCE */
+
+.experience{
+background:white;
+padding:90px 8%;
+color:#5b5b5b;
+}
+
+.experience h1{
+font-size:65px;
+font-weight:800;
+color:#5d7b4e;
+margin-bottom:20px;
+}
+
+.experience p{
+width:70%;
+line-height:1.8;
+margin-bottom:50px;
+}
+
+.gallery{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.gallery img{
+width:320px;
+height:200px;
+object-fit:cover;
+border-radius:25px;
+transition:0.5s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* ACCORDION */
+
+.accordion-item{
+border:none;
+margin-bottom:15px;
+border-radius:20px !important;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.accordion-button{
+background:#fff8f2;
+color:#5c4033;
+font-weight:bold;
+}
+
+.accordion-button:not(.collapsed){
+background:#c89b7b;
+color:white;
+}
+
+/* CONTACT */
+
+.contact{
+padding:80px 8%;
+}
+
+.contact h1{
+text-align:center;
+font-size:55px;
+font-weight:800;
+margin-bottom:50px;
+}
+
+form{
+background:white;
+padding:50px;
+border-radius:30px;
+width:80%;
+margin:auto;
+color:#444;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+form input,
+form textarea{
+width:100%;
+padding:15px;
+margin-top:10px;
+margin-bottom:25px;
+border:none;
+border-radius:15px;
+background:#f3f3f3;
+}
+
+form button{
+padding:15px 40px;
+border:none;
+background:#b87444;
+color:white;
+font-weight:bold;
+transition:0.4s;
+border-radius:10px;
+}
+
+form button:hover{
+background:#5d7b4e;
+}
+
+/* SOCIAL */
+
+.socials{
+text-align:center;
+margin-top:40px;
+}
+
+.socials i{
+font-size:28px;
+margin:10px;
+cursor:pointer;
+transition:0.4s;
+}
+
+.socials i:hover{
+transform:scale(1.2);
+color:#b87444;
+}
+
+/* PAGINATION */
+
+.pagination .page-link{
+color:#5c4033;
+border:none;
+margin:5px;
+border-radius:12px;
+background:#f1e7de;
+transition:0.3s;
+}
+
+.pagination .page-link:hover{
+background:#c89b7b;
+color:white;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(50px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.hero{
+padding:30px;
+text-align:center;
+justify-content:center;
+}
+
+.hero h1{
+font-size:50px;
+}
+
+.hero-buttons{
+flex-direction:column;
+}
+
+.section-title{
+font-size:40px;
+}
+
+.experience h1{
+font-size:40px;
+}
+
+.experience p{
+width:100%;
+}
+
+form{
+width:100%;
+padding:30px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">
+Glow Beauty
+</div>
+
+<nav>
+
+<a href="#home">HOME</a>
+<a href="#about">ABOUT</a>
+<a href="#services">SERVICES</a>
+<a href="#faq">FAQ</a>
+<a href="#contact">CONTACT</a>
+
+</nav>
+
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<small>WELCOME TO GLOW BEAUTY</small>
+
+<h1>
+MODERN <br>
+MAKEUP <br>
+COLLECTION
+</h1>
+
+<p>
+Discover luxury beauty products and professional makeup collections
+for glowing skin and elegant beauty.
+</p>
+
+<div class="hero-buttons">
+
+<button class="btn-main"
+onclick="showMessage()">
+GET STARTED
+</button>
+
+<button class="btn-light">
+LEARN MORE
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ALERT -->
+
+<div class="alert alert-warning alert-dismissible fade show m-5">
+
+<strong>Special Offer!</strong>
+Get 30% discount today.
+
+<button type="button"
+class="btn-close"
+data-bs-dismiss="alert"></button>
+
+</div>
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+
+<h1 class="section-title">
+WE MADE <br>
+MODERN & CREATIVE <br>
+MAKEUP CONCEPTS
+</h1>
+
+<div class="makeup-cards">
+
+<div class="makeup-card">
+
+<img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15"
+alt="Skin Care Set">
+
+<div class="overlay">
+
+<h3>Skin Care Set</h3>
+
+<p>Complete beauty care</p>
+
+<div class="stars">
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+</div>
+
+</div>
+
+</div>
+
+<div class="makeup-card">
+
+<img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883"
+alt="Face Serum">
+
+<div class="overlay">
+
+<h3>Face Serum</h3>
+
+<p>Healthy glowing skin</p>
+
+<div class="stars">
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+</div>
+
+</div>
+
+</div>
+
+<div class="makeup-card">
+
+<img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be"
+alt="Vitamin C Cream">
+
+<div class="overlay">
+
+<h3>Vitamin C Cream</h3>
+
+<p>Brightening skin cream</p>
+
+<div class="stars">
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PRODUCTS SECTION -->
+
+<section class="container mb-5" id="services">
+
+<h1 class="text-center text-white mb-4">
+OUR PRODUCTS & PRICES
+</h1>
+
+<div class="table-responsive">
+
+<table>
+
+<tr>
+<th>Product</th>
+<th>Price</th>
+</tr>
+
+<tr>
+<td>Vitamin C Cream</td>
+<td>$20</td>
+</tr>
+
+<tr>
+<td>Face Serum</td>
+<td>$35</td>
+</tr>
+
+<tr>
+<td>Skin Care Set</td>
+<td>$50</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- COLLAPSE -->
+
+<div class="text-center mb-5">
+
+<button class="btn btn-dark"
+data-bs-toggle="collapse"
+data-bs-target="#moreInfo">
+
+Show More
+
+</button>
+
+<div class="collapse mt-4" id="moreInfo">
+
+<div class="card card-body">
+
+Glow Beauty offers premium skincare products made from natural ingredients.
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+<div class="feature-box">
+<i class="fa-solid fa-award"></i>
+<h3>Best Quality</h3>
+</div>
+
+<div class="feature-box">
+<i class="fa-solid fa-truck"></i>
+<h3>Free Shipping</h3>
+</div>
+
+<div class="feature-box">
+<i class="fa-solid fa-shield-heart"></i>
+<h3>Warranty</h3>
+</div>
+
+</section>
+
+<!-- EXPERIENCE -->
+
+<section class="experience">
+
+<h1>
+WE PROVIDE YOU THE <br>
+BEST EXPERIENCE
+</h1>
+
+<p>
+Glow Beauty gives you premium beauty products with elegant design,
+natural ingredients and luxury skincare experience.
+</p>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796"
+alt="Beauty Product">
+
+<img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e"
+alt="Makeup Collection">
+
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b"
+alt="Fashion Beauty">
+
+</div>
+
+</section>
+
+<!-- FAQ -->
+
+<section id="faq" class="container mb-5">
+
+<div class="accordion" id="accordionExample">
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button class="accordion-button"
+data-bs-toggle="collapse"
+data-bs-target="#question1">
+
+Are your products natural?
+
+</button>
+
+</h2>
+
+<div id="question1"
+class="accordion-collapse collapse show">
+
+<div class="accordion-body">
+
+Yes, all products are made from natural ingredients.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button class="accordion-button collapsed"
+data-bs-toggle="collapse"
+data-bs-target="#question2">
+
+Do you offer delivery?
+
+</button>
+
+</h2>
+
+<div id="question2"
+class="accordion-collapse collapse">
+
+<div class="accordion-body">
+
+Yes, we deliver worldwide.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+<h1>
+CONTACT US
+</h1>
+
+<form>
+
+<input type="text"
+placeholder="Your Name"
+required>
+
+<input type="number"
+placeholder="Your Age"
+required>
+
+<input type="email"
+placeholder="Your Email"
+required>
+
+<input type="tel"
+placeholder="Phone Number"
+required>
+
+<textarea placeholder="Write your message"
+required></textarea>
+
+<button type="submit">
+SEND MESSAGE
+</button>
+
+</form>
+
+<div class="socials">
+
+<i class="fab fa-facebook"></i>
+<i class="fab fa-instagram"></i>
+<i class="fab fa-twitter"></i>
+<i class="fab fa-tiktok"></i>
+
+</div>
+
+</section>
+
+<!-- PAGINATION -->
+
+<nav class="d-flex justify-content-center mb-5">
+
+<ul class="pagination">
+
+<li class="page-item">
+<a class="page-link" href="#">Previous</a>
+</li>
+
+<li class="page-item">
+<a class="page-link" href="#">1</a>
+</li>
+
+<li class="page-item">
+<a class="page-link" href="#">2</a>
+</li>
+
+<li class="page-item">
+<a class="page-link" href="#">3</a>
+</li>
+
+<li class="page-item">
+<a class="page-link" href="#">Next</a>
+</li>
+
+</ul>
+
+</nav>
+
+<!-- FOOTER -->
+
+<footer class="text-center p-5 bg-dark text-white">
+
+<h3>
+Glow Beauty © 2025
+</h3>
+
+<p>
+Modern Makeup & Beauty Website
+</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+alert("Welcome To Glow Beauty");
+
+console.log("Website Loaded");
+
+var user = prompt("Enter your name");
+
+if(user == "Ghada"){
+
+alert("Welcome Admin");
+
+}else{
+
+alert("Welcome User");
+
+}
+
+function showMessage(){
+
+alert("Enjoy Shopping With Glow Beauty");
+
+}
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
